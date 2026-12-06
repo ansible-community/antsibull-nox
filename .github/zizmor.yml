@@ -12,3 +12,4 @@ rules:
       policies:
         "*": hash-pin
         "ansible-community/github-action-run-nox": ref-pin
+        "ansible-community/github-action-setup-nox": ref-pin
