@@ -10,6 +10,10 @@
     - name: Converge | Run test module
       antsibull.coverage.test:
 
-    - name: Converge | Test community.general.dict_kv is available
-      ansible.builtin.debug:
-        msg: "{{ 1 | community.general.dict_kv(2) }}"
+    - name: Converge | Module community.general.ini_file is available
+      community.general.ini_file:
+        path: ./test.ini
+        create: true
+        section: foo
+        option: bar
+        value: baz
