@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup nox
-        uses: wntrblm/nox@afa3983bbac3143bab5c8406244327581f76a3d7  # 2026.10.20
+        uses: ansible-community/github-action-setup-nox@v1
         with:
           python-versions: "${{ env.PYTHON_VERSION }}"
       - name: Run nox

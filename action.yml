@@ -109,7 +109,9 @@ runs:
 
         # Python verions for which there are special requirements/action-X.Y.txt files
         special_requirements = [
+            (3, 7),
             (3, 8),
+            (3, 9),
         ]
 
         requirements_postfix = ""

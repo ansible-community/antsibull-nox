@@ -1,0 +1,3 @@
+bugfixes:
+  - "GitHub Action - use separate pin for Python 3.9 dependencies to ensure a virtualenv version is used that supports Python 3.9 (https://github.com/ansible-community/antsibull-nox/pull/322)."
+  - "GitHub Action - use separate pin for Python 3.7 dependencies to ensure a virtualenv version is used that supports Python 3.7 (https://github.com/ansible-community/antsibull-nox/pull/322)."
