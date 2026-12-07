@@ -10,6 +10,6 @@
     - name: Converge | Run test module
       antsibull.coverage.test:
 
-    - name: Converge | Test community.general.to_seconds is available
+    - name: Converge | Test community.general.dict_kv is available
       ansible.builtin.debug:
-        msg: "{{ '30h 20m 10s 123ms' | community.general.to_seconds }}"
+        msg: "{{ 1 | community.general.dict_kv(2) }}"
