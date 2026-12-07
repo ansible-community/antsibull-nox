@@ -13,6 +13,7 @@
     - name: Converge | Module community.general.ini_file is available
       community.general.ini_file:
         path: ./test.ini
+        mode: "0600"
         create: true
         section: foo
         option: bar
