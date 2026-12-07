@@ -101,6 +101,9 @@ python_version = "3.14"
 
 [sessions.ansible_lint]
 default = true
+additional_requirements_files = [
+  "extensions/molecule/default/requirements.yml",
+]
 
 [sessions.ee_check]
 default = true
