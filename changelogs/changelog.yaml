@@ -858,3 +858,19 @@ releases:
       - 315-license-check.yml
       - 316-sanitize.yml
     release_date: '2026-11-25'
+  1.11.2:
+    changes:
+      bugfixes:
+        - GitHub Action - use separate pin for Python 3.7 dependencies to ensure a
+          virtualenv version is used that supports Python 3.7 (https://github.com/ansible-community/antsibull-nox/pull/322).
+        - GitHub Action - use separate pin for Python 3.9 dependencies to ensure a
+          virtualenv version is used that supports Python 3.9 (https://github.com/ansible-community/antsibull-nox/pull/322).
+        - Replace internal extras with PEP735 dependency groups. This has no effect
+          on users, unless you for some reason used one of these internal, undocumented
+          extras (https://github.com/ansible-community/antsibull-nox/pull/319).
+      release_summary: Bugfix release.
+    fragments:
+      - 1.11.2.yml
+      - 322-action-3.9.yml
+      - dep-groups.yml
+    release_date: '2026-12-23'

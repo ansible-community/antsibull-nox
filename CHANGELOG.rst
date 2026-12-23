@@ -4,6 +4,21 @@ Antsibull Nox Helper Release Notes
 
 .. contents:: Topics
 
+v1.11.2
+=======
+
+Release Summary
+---------------
+
+Bugfix release.
+
+Bugfixes
+--------
+
+- GitHub Action - use separate pin for Python 3.7 dependencies to ensure a virtualenv version is used that supports Python 3.7 (https://github.com/ansible-community/antsibull-nox/pull/322).
+- GitHub Action - use separate pin for Python 3.9 dependencies to ensure a virtualenv version is used that supports Python 3.9 (https://github.com/ansible-community/antsibull-nox/pull/322).
+- Replace internal extras with PEP735 dependency groups. This has no effect on users, unless you for some reason used one of these internal, undocumented extras (https://github.com/ansible-community/antsibull-nox/pull/319).
+
 v1.11.1
 =======
 
