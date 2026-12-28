@@ -64,13 +64,13 @@ httpcore==1.0.9 ; python_full_version < '3.10'
     # via httpx
 httpcore2==2.14.0 ; python_full_version == '3.10.*' and sys_platform != 'emscripten'
     # via httpx2
-httpcore2==2.18.1 ; python_full_version >= '3.11' and sys_platform != 'emscripten'
+httpcore2==2.18.2 ; python_full_version >= '3.11' and sys_platform != 'emscripten'
     # via httpx2
 httpx==0.28.1 ; python_full_version < '3.10'
     # via hatch
 httpx2==2.14.0 ; python_full_version == '3.10.*'
     # via hatch
-httpx2==2.18.1 ; python_full_version >= '3.11'
+httpx2==2.18.2 ; python_full_version >= '3.11'
     # via hatch
 httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
     # via httpx2
@@ -166,11 +166,11 @@ pycparser==3.11 ; python_full_version == '3.10.*' and implementation_name != 'Py
     # via cffi
 pycparser==3.12 ; python_full_version >= '3.11' and implementation_name != 'PyPy' and platform_python_implementation != 'PyPy' and sys_platform == 'linux'
     # via cffi
-pygments==2.21.0
+pygments==2.21.1
     # via rich
 pyproject-hooks==1.3.3 ; python_full_version >= '3.10'
     # via hatch
-python-discovery==1.9.15
+python-discovery==1.9.16
     # via
     #   hatch
     #   virtualenv

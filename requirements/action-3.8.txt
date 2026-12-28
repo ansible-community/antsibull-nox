@@ -4,7 +4,9 @@ aiofiles==25.1.0
     # via antsibull-fileutils
 annotated-types==0.7.0 ; python_full_version < '3.10'
     # via pydantic
-annotated-types==0.8.0 ; python_full_version >= '3.10'
+annotated-types==0.8.0 ; python_full_version == '3.10.*'
+    # via pydantic
+annotated-types==0.9.0 ; python_full_version >= '3.11'
     # via pydantic
 antsibull-fileutils==1.5.3
     # via antsibull-nox
@@ -40,7 +42,7 @@ humanize==4.17.0 ; python_full_version >= '3.11'
     # via nox
 nox==2026.4.10 ; python_full_version < '3.10'
     # via antsibull-nox
-nox==2026.10.20 ; python_full_version >= '3.10'
+nox==2026.12.24 ; python_full_version >= '3.10'
     # via antsibull-nox
 packaging==26.3 ; python_full_version < '3.10'
     # via
@@ -70,7 +72,7 @@ pydantic-core==2.46.5 ; python_full_version < '3.10'
     # via pydantic
 pydantic-core==2.50.5 ; python_full_version >= '3.10'
     # via pydantic
-python-discovery==1.9.15
+python-discovery==1.9.16
     # via
     #   nox
     #   virtualenv
