@@ -328,6 +328,15 @@ class FileCollector:
         """
         return FileCollector(paths=self._paths.clone())
 
+    def add(self, *, paths: list[Path] | FileCollector) -> None:
+        """
+        Add a list of paths to this file collector.
+        """
+        if isinstance(paths, FileCollector):
+            self._paths.merge_set(paths._paths)  # pylint: disable=protected-access
+        else:
+            self._paths.merge_paths(paths=paths)
+
     @classmethod
     def create(cls, sources: Iterable[str], *, glob: bool = True) -> t.Self:
         """
@@ -413,6 +422,12 @@ class FileCollector:
         If ``extensions`` is provided, during refinement only files with extensions
         in the given list are added.
         """
+        if isinstance(paths, FileCollector):
+            if not paths._paths.files:  # pylint: disable=protected-access
+                return
+        elif not paths:
+            return
+
         extensions_checker = ExtensionChecker.make(extensions=extensions)
         paths_tree = self._get_pruned_tree(paths)
         files = set()
