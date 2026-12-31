@@ -329,6 +329,7 @@ class SessionLint(_BaseModel):
     mypy_package: Packages = PackageName(name="mypy")
     mypy_ansible_core_package: Packages = PackageName(name="ansible-core")
     mypy_extra_deps: list[PackageFieldOrString] = []
+    mypy_exclude_files: list[str] = []
 
     # antsibull-nox config lint:
     run_antsibullnox_config_lint: bool = True

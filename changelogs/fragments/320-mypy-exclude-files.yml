@@ -1,0 +1,2 @@
+minor_changes:
+  - "Add ``mypy_exclude_files`` option to the ``lint`` session configuration to exclude matching files or directories from being passed to ``mypy`` (https://github.com/ansible-community/antsibull-nox/issues/320)."

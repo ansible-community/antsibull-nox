@@ -637,6 +637,15 @@ and there are plenty of configuration settings for the indiviual formatters/lint
     and/or use package type dictionaries like `{type = "requirements", file = "requirements/mypy-extra-deps.txt"}`
     depending on what you are trying to achieve.
 
+* `mypy_exclude_files: list[str]` (default `[]`):
+  A list of files or directories to exclude when running `mypy`.
+  This is particularly useful when change detection is enabled and `mypy`'s own `exclude` configuration
+  does not apply to files explicitly passed on the command line.
+
+    You can use [glob patterns](https://docs.python.org/3/library/pathlib.html#pathlib-pattern-language).
+    For example, `"tests/integration/targets/django_*/files/*"`
+    excludes matching integration test fixture files from being passed to `mypy`.
+
 ### `antsibull-nox-config` (part of `lint` session)
 
 * `run_antsibullnox_config_lint: bool` (default: `true`):

@@ -324,6 +324,12 @@ TEST_REMOVE: list[tuple[list[str], list[str], list[str] | None, list[str]]] = [
         ["py", ".txt"],
         ["e/ea.py", "e/ec", "e/ed.py", "e/ee.txt"],
     ),
+    (
+        ["."],
+        [],
+        None,
+        ["."],
+    ),
 ]
 
 
@@ -378,3 +384,25 @@ def test_create(
         fc = FileCollector.create(sources, glob=glob)
         result = sorted(str(path) for path in fc.get_paths())
         assert result == expected_paths
+
+
+def test_add() -> None:
+    fc = FileCollector(paths=[Path("c/ca")])
+    fc.add(paths=[Path("c/cb"), Path("c/ca")])
+    assert sorted(str(path) for path in fc.get_paths()) == ["c/ca", "c/cb"]
+
+    other = FileCollector(paths=[Path("d/da"), Path("c/cb")])
+    fc.add(paths=other)
+    assert sorted(str(path) for path in fc.get_paths()) == ["c/ca", "c/cb", "d/da"]
+    assert sorted(str(path) for path in other.get_paths()) == ["c/cb", "d/da"]
+
+    fc_nested = FileCollector(paths=[Path("c/ca")])
+    fc_nested.add(paths=[Path("c")])
+    assert sorted(str(path) for path in fc_nested.get_paths()) == ["c", "c/ca"]
+
+
+def test_remove_empty_collector(path_structure: Path) -> None:
+    with chdir(path_structure):
+        fc = FileCollector(paths=[Path(".")])
+        fc.remove(paths=FileCollector(paths=[]), extensions=["py"])
+        assert [str(path) for path in fc.get_paths()] == ["."]
