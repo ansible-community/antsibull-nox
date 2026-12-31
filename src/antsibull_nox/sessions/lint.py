@@ -173,6 +173,7 @@ def _get_files(
     *,
     code_files: list[Path] | FileCollector,
     module_files: list[Path] | FileCollector,
+    exclude_files: list[Path] | FileCollector | None = None,
     split_modules: bool,
     cd_add_python_deps: PythonDependencies = "none",
     config: str | os.PathLike | None,
@@ -185,14 +186,25 @@ def _get_files(
         files_modules = filter_paths(
             code_files,
             restrict=module_files,
+            remove=exclude_files,
             extensions=["py"],
             with_cd=True,
             cd_add_python_deps=cd_add_python_deps,
             paths_to_trigger_full_build=_as_list(config_modules),
         )
+        remove_other: list[Path] | FileCollector
+        if exclude_files:
+            remove_other = (
+                module_files.clone()
+                if isinstance(module_files, FileCollector)
+                else FileCollector(paths=module_files)
+            )
+            remove_other.add(paths=exclude_files)
+        else:
+            remove_other = module_files
         files_other = filter_paths(
             code_files,
-            remove=module_files,
+            remove=remove_other,
             extensions=["py"],
             with_cd=True,
             cd_add_python_deps=cd_add_python_deps,
@@ -201,6 +213,7 @@ def _get_files(
     else:
         files = filter_paths(
             code_files,
+            remove=exclude_files,
             extensions=["py"],
             with_cd=True,
             cd_add_python_deps=cd_add_python_deps,
@@ -1366,6 +1379,7 @@ def add_typing(
     mypy_package: PackageTypeOrList,
     mypy_ansible_core_package: PackageTypeOrList | None,
     mypy_extra_deps: list[str | PackageType],
+    mypy_exclude_files: list[Path] | FileCollector | None = None,
 ) -> None:
     """
     Add nox session for typing.
@@ -1451,6 +1465,7 @@ def add_typing(
         files, files_modules, files_other = _get_files(
             code_files=code_files,
             module_files=module_files,
+            exclude_files=mypy_exclude_files,
             split_modules=mypy_modules_config is not None
             and mypy_modules_config != mypy_config,
             cd_add_python_deps="importing-changed",
@@ -1609,6 +1624,7 @@ def add_lint_sessions(
     mypy_package: PackageTypeOrList = "mypy",
     mypy_ansible_core_package: PackageTypeOrList | None = "ansible-core",
     mypy_extra_deps: list[str | PackageType] | None = None,
+    mypy_exclude_files: list[Path] | FileCollector | None = None,
     # antsibull-nox config lint:
     run_antsibullnox_config_lint: bool = True,
 ) -> None:
@@ -1717,6 +1733,7 @@ def add_lint_sessions(
             mypy_package=mypy_package,
             mypy_ansible_core_package=mypy_ansible_core_package,
             mypy_extra_deps=mypy_extra_deps or [],
+            mypy_exclude_files=mypy_exclude_files,
         )
 
     if has_config_lint:
