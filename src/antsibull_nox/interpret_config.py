@@ -408,6 +408,11 @@ def _add_sessions(sessions: Sessions, cconfig: CollectionConfig) -> None:
         module_files: FileCollector | None = None
         if sessions.lint.module_files != "default":
             module_files = FileCollector.create(sessions.lint.module_files, glob=True)
+        mypy_exclude_files: FileCollector | None = None
+        if sessions.lint.mypy_exclude_files:
+            mypy_exclude_files = FileCollector.create(
+                sessions.lint.mypy_exclude_files, glob=True
+            )
         add_lint_sessions(
             make_lint_default=sessions.lint.default,
             code_files=code_files,
@@ -476,6 +481,7 @@ def _add_sessions(sessions: Sessions, cconfig: CollectionConfig) -> None:
                 sessions.lint.mypy_ansible_core_package
             ),
             mypy_extra_deps=_convert_package_name(sessions.lint.mypy_extra_deps),
+            mypy_exclude_files=mypy_exclude_files,
             run_antsibullnox_config_lint=sessions.lint.run_antsibullnox_config_lint,
         )
     if sessions.docs_check:
